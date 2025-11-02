@@ -1,6 +1,5 @@
-module sdram_axi_dma #(
-    parameter INPUT_ARRAY_SIZE = 52   // Parameterized input array size
-)(
+module sdram_axi_dma 
+(
     // Clock & Reset
     input  logic        clk,
     input  logic        rst_n,
@@ -14,7 +13,7 @@ module sdram_axi_dma #(
     input  logic        master_waitrequest,
 
     // Input array
-    input  logic [7:0]  input_array [0:INPUT_ARRAY_SIZE-1], // Parameterized array
+    input  logic [7:0]  input_array [0:51], // 52 bytes total
 	 
     // Control ports
     input  logic        sample_enable,      // Trigger signal
@@ -22,12 +21,14 @@ module sdram_axi_dma #(
     input  logic [31:0] segment_max_offset,
     output logic [31:0] segment_offset,
     input  logic        init,
-    input  logic        reset_offset,
+	 input  logic        reset_offset,
 	 
     // Busy signal
     output logic        busy                // High when FSM is busy
 );
 
+    localparam int SEGMENT_LENGTH = 52;
+	 
     // Internal control signals
     logic [31:0] control_write_base;
     logic        control_go;
@@ -38,26 +39,28 @@ module sdram_axi_dma #(
     logic [31:0] user_buffer_input_data;
     logic        user_buffer_full;
 
-    // Index width automatically calculated based on array size
-    logic [$clog2(INPUT_ARRAY_SIZE)-1:0] data_idx;
+    logic [$clog2(SEGMENT_LENGTH)-1:0] data_idx;  // 自动推断位宽
 	 
-    logic [31:0] segment_offset_internal;
+	 logic [31:0] segment_offset_internal;
 
     // Instantiate AXI DMA
     axi_dma axi_dma_1 (
         .clk                    (clk),
         .reset                  (~rst_n),
+
         .master_address         (master_address),
         .master_write           (master_write),
         .master_byteenable      (master_byteenable),
         .master_writedata       (master_writedata),
         .master_burstcount      (master_burstcount),
         .master_waitrequest     (master_waitrequest),
+
         .control_fixed_location (0),
         .control_write_base     (control_write_base),
-        .control_write_length   (INPUT_ARRAY_SIZE),
+        .control_write_length   (SEGMENT_LENGTH),
         .control_go             (control_go),
         .control_done           (control_done),
+
         .user_write_buffer      (user_write_buffer),
         .user_buffer_input_data (user_buffer_input_data),
         .user_buffer_full       (user_buffer_full)
@@ -88,7 +91,7 @@ module sdram_axi_dma #(
         case(current_state)
             INIT:           if (init) next_state = WAIT_TRIGGER;
             WAIT_TRIGGER:   if (sample_enable) next_state = REG_TO_BUFFER;
-            REG_TO_BUFFER:  if (data_idx >= INPUT_ARRAY_SIZE) next_state = WAIT_TRANSMIT;
+            REG_TO_BUFFER:  if (data_idx >= SEGMENT_LENGTH) next_state = WAIT_TRANSMIT;
             WAIT_TRANSMIT:  if (control_done) next_state = START_TRANSMIT;
             START_TRANSMIT: next_state = WAIT_TRIGGER;
         endcase
@@ -107,7 +110,7 @@ module sdram_axi_dma #(
                 WAIT_TRIGGER: data_idx <= 'd0;
 
                 REG_TO_BUFFER: begin
-                    if (data_idx + 'd4 <= INPUT_ARRAY_SIZE) begin
+                    if (data_idx + 'd4 <= SEGMENT_LENGTH) begin
                         user_write_buffer      <= 1'b1;
                         user_buffer_input_data <= {input_array[data_idx+3],
                                                    input_array[data_idx+2],
@@ -129,7 +132,7 @@ module sdram_axi_dma #(
         end else begin
             control_go <= 1'b0;
             if (current_state == START_TRANSMIT) begin
-                control_write_base <= INPUT_ARRAY_SIZE * segment_offset_internal + segment_base_address;
+                control_write_base <= SEGMENT_LENGTH * segment_offset_internal + segment_base_address;
                 control_go         <= 1'b1;
             end
         end
@@ -140,8 +143,8 @@ module sdram_axi_dma #(
         if (!rst_n)
             segment_offset_internal <= 'd0;
         else if (current_state == START_TRANSMIT) begin
-            if (reset_offset)
-                segment_offset_internal <= 'd0;
+				if (reset_offset)
+					segment_offset_internal <= 'd0;
             else if (segment_offset_internal < segment_max_offset)
                 segment_offset_internal <= segment_offset_internal + 'd1;
             else
@@ -149,12 +152,12 @@ module sdram_axi_dma #(
         end
     end
 	 
-    // Segment offset external
+	    // Segment offset external
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n)
             segment_offset <= 'd0;
-        else if(current_state == START_TRANSMIT)
-            segment_offset <= segment_offset_internal;
+		  else if(current_state == START_TRANSMIT)
+				segment_offset <=  segment_offset_internal;
     end 
 
     // Busy signal

@@ -108,7 +108,7 @@ module hps_qsys_top (
     inout  wire         usb3300_clk_24MHz,
 
     // ------------------------ Internal DMA Buffer ----------------
-    input  logic [8*56-1:0] dma_sdram_0_registers_bytes
+    input  logic [8*52-1:0] dma_sdram_0_registers_bytes
 );
 
     // ------------------------ HPS Loan IO Signals ----------------

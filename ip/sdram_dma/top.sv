@@ -1,6 +1,4 @@
-module top #(
-    parameter INPUT_ARRAY_SIZE = 56  
-)(
+module top (
     input  logic        clk,
     input  logic        rst_n,
 
@@ -20,19 +18,19 @@ module top #(
     input  logic        as_read,
     output logic [31:0] as_readdata,
 
-    // Flattened input array
-    input  logic [8*INPUT_ARRAY_SIZE-1:0] input_array_flat
+    // Flattened input array (52 bytes)
+    input  logic [8*52-1:0] input_array_flat
 );
 
-    // Unpacked array
-    logic [7:0] input_array [0:INPUT_ARRAY_SIZE-1];
+    // Unpacked array to connect to original sdram_dma_top
+    logic [7:0] input_array [0:51];
 
     // =========================
     // Unpack flattened array
     // =========================
     genvar i;
     generate
-        for (i = 0; i < INPUT_ARRAY_SIZE; i = i + 1) begin: unpack_loop
+        for (i = 0; i < 52; i = i + 1) begin: unpack_loop
             assign input_array[i] = input_array_flat[i*8 +: 8];
         end
     endgenerate
@@ -40,9 +38,7 @@ module top #(
     // =========================
     // Instantiate original top
     // =========================
-    sdram_dma_top #(
-        .INPUT_ARRAY_SIZE(INPUT_ARRAY_SIZE) 
-    ) u_sdram_dma_top (
+    sdram_dma_top u_sdram_dma_top (
         .clk                 (clk),
         .rst_n               (rst_n),
         .master_address      (master_address),

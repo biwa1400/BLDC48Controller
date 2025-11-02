@@ -1,6 +1,5 @@
-module sdram_dma_top #(
-    parameter INPUT_ARRAY_SIZE = 52
-)(
+module sdram_dma_top (
+    // Clock & Reset
     input  logic        clk,
     input  logic        rst_n,
 
@@ -12,7 +11,7 @@ module sdram_dma_top #(
     output logic [4:0]  master_burstcount,
     input  logic        master_waitrequest,
 
-    // AXI Register Interface
+    // AXI Register Interface (CPU accessible)
     input  logic        chipselect,
     input  logic [1:0]  as_address,
     input  logic        as_write,
@@ -21,24 +20,30 @@ module sdram_dma_top #(
     output logic [31:0] as_readdata,
 
     // Data input
-    input  logic [7:0]  input_array [0:INPUT_ARRAY_SIZE-1]
+    input  logic [7:0]  input_array [0:51]
+	 
+
 );
 
+    // =========================
     // Internal signals
+    // =========================
     logic [31:0] segment_base_address;
     logic [31:0] segment_max_offset;
     logic [31:0] segment_offset;
     logic        init;
-    logic        pulse;
+    logic        pulse;            // Pulse from clock divider
     logic        sample_enable;
-    logic        sample_req;
+    logic        sample_req;       // Latch for pulse request
     logic        busy;
-    logic        reset_offset;
-    logic        continuous_buffer_mode;
-    logic        continuous_buffer_mode_en;
-    logic        continuous_buffer_done;
+	 logic        reset_offset;
+	 logic        continuous_buffer_mode;
+	 logic        continuous_buffer_mode_en;
+	 logic        continuous_buffer_done;
 
-    // Control interface
+    // =========================
+    // Instance of control interface
+    // =========================
     sdram_dma_control_if u_control_if (
         .clk                 (clk),
         .rst_n               (rst_n),
@@ -52,69 +57,80 @@ module sdram_dma_top #(
         .segment_max_offset  (segment_max_offset),
         .segment_offset      (segment_offset),
         .init                (init),
-        .continuous_buffer_mode_en (continuous_buffer_mode_en),
-        .continuous_buffer_done    (continuous_buffer_done)
+		  .continuous_buffer_mode_en (continuous_buffer_mode_en),
+		  .continuous_buffer_done    (continuous_buffer_done)
     );
 
-    // Clock divider
-    clk_div_pulse #(.DIV_FACTOR(100)) u_clk_div_pulse (
+    // =========================
+    // Clock divider pulse generator
+    // =========================
+    clk_div_pulse #(
+        .DIV_FACTOR(100)   // Example: divide by 8
+    ) u_clk_div_pulse (
         .clk   (clk),
         .rst_n (rst_n),
         .pulse (pulse)
     );
 
-    // Pulse latch
+    // =========================
+    // Pulse latch to handle busy
+    // Generate sample_enable when DMA is ready
+    // =========================
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n)
             sample_req <= 1'b0;
         else begin
             if (pulse)
-                sample_req <= 1'b1;
+                sample_req <= 1'b1;         // Latch pulse
             else if (~busy)
-                sample_req <= 1'b0;
+                sample_req <= 1'b0;         // Clear latch when DMA is idle
         end
     end
-
-    // Continuous buffer mode
-    always_ff @(posedge clk or negedge rst_n) begin
+	 
+	 
+	 always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n)
             continuous_buffer_mode <= 1'b0;
         else begin
             if (continuous_buffer_mode_en)
-                continuous_buffer_mode <= 1'b1;
+                continuous_buffer_mode <= 1'b1;         
             else if (segment_offset == segment_max_offset)
-                continuous_buffer_mode <= 1'b0;
+                continuous_buffer_mode <= 1'b0; 					 
         end
     end
-
-    always_ff @(posedge clk or negedge rst_n) begin
+	 
+	 //continuous_buffer_done
+	 always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n)
             continuous_buffer_done <= 1'b0;
         else begin
-            if (segment_offset == segment_max_offset)
-                continuous_buffer_done <= 1'b1;
-            else if (continuous_buffer_mode_en)
-                continuous_buffer_done <= 1'b0;
+           if (segment_offset == segment_max_offset)
+               continuous_buffer_done <= 1'b1; 
+				else if(continuous_buffer_mode_en)
+					continuous_buffer_done <= 1'b0; 
         end
     end
 
+    // Generate sample_enable from pulse latch and busy
     assign sample_enable = sample_req & ~busy;
-
-    always_ff @(posedge clk or negedge rst_n) begin
+	 
+	 
+	 // reset offset
+	  always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n)
             reset_offset <= 1'b1;
         else begin
             if (continuous_buffer_mode)
-                reset_offset <= 1'b0;
-            else
-                reset_offset <= 1'b1;
+                reset_offset <= 1'b0;         // Latch pulse
+            else 
+                reset_offset <= 1'b1;         // Clear latch when DMA is idle
         end
     end
 
-    // Instantiate sdram_axi_dma
-    sdram_axi_dma #(
-        .INPUT_ARRAY_SIZE(INPUT_ARRAY_SIZE)
-    ) u_sdram_axi_dma (
+    // =========================
+    // Instance of SDRAM AXI DMA
+    // =========================
+    sdram_axi_dma u_sdram_axi_dma (
         .clk                 (clk),
         .rst_n               (rst_n),
         .master_address      (master_address),
@@ -130,7 +146,7 @@ module sdram_dma_top #(
         .segment_offset      (segment_offset),
         .busy                (busy),
         .init                (init),
-        .reset_offset        (reset_offset)
+		  .reset_offset        (reset_offset)
     );
 
 endmodule

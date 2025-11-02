@@ -32,95 +32,11 @@
 					"strict" : false
 				},
 				{
-					"name" : "pwm_lo_0_to_2[0]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_lo_0_to_2[1]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_lo_0_to_2[2]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_hi_0_to_2[0]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_hi_0_to_2[1]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_hi_0_to_2[2]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_lo_15_to_21[15]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_lo_15_to_21[16]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_lo_15_to_21[17]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_lo_15_to_21[18]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_lo_15_to_21[19]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_lo_15_to_21[20]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_lo_15_to_21[21]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_hi_15_to_21[15]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_hi_15_to_21[16]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_hi_15_to_21[17]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_hi_15_to_21[18]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_hi_15_to_21[19]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_hi_15_to_21[20]",
-					"strict" : false
-				},
-				{
-					"name" : "pwm_hi_15_to_21[21]",
-					"strict" : false
-				},
-				{
-					"name" : "LM10_encoder_z",
+					"name" : "LM10_encoder_b",
 					"strict" : false
 				},
 				{
 					"name" : "LM10_encoder_a",
-					"strict" : false
-				},
-				{
-					"name" : "LM10_encoder_b",
 					"strict" : false
 				},
 				{

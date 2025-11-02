@@ -1,5 +1,5 @@
 Flow report for AC501_SoC_GHRD
-Fri Oct 31 21:37:17 2025
+Fri Oct 31 10:57:26 2025
 Quartus Prime Version 17.1.0 Build 590 10/25/2017 SJ Lite Edition
 
 
@@ -40,19 +40,19 @@ refer to the applicable agreement for further details.
 +-------------------------------------------------------------------------------+
 ; Flow Summary                                                                  ;
 +---------------------------------+---------------------------------------------+
-; Flow Status                     ; Successful - Fri Oct 31 21:35:51 2025       ;
+; Flow Status                     ; Successful - Fri Oct 31 10:56:11 2025       ;
 ; Quartus Prime Version           ; 17.1.0 Build 590 10/25/2017 SJ Lite Edition ;
 ; Revision Name                   ; AC501_SoC_GHRD                              ;
 ; Top-level Entity Name           ; AC501_SoC_GHRD                              ;
 ; Family                          ; Cyclone V                                   ;
 ; Device                          ; 5CSEBA2U19I7                                ;
 ; Timing Models                   ; Final                                       ;
-; Logic utilization (in ALMs)     ; 3,427 / 9,430 ( 36 % )                      ;
-; Total registers                 ; 3958                                        ;
+; Logic utilization (in ALMs)     ; 1,228 / 9,430 ( 13 % )                      ;
+; Total registers                 ; 2619                                        ;
 ; Total pins                      ; 179 / 205 ( 87 % )                          ;
 ; Total virtual pins              ; 0                                           ;
-; Total block memory bits         ; 57,344 / 1,433,600 ( 4 % )                  ;
-; Total DSP Blocks                ; 1 / 36 ( 3 % )                              ;
+; Total block memory bits         ; 8,192 / 1,433,600 ( < 1 % )                 ;
+; Total DSP Blocks                ; 2 / 36 ( 6 % )                              ;
 ; Total HSSI RX PCSs              ; 0                                           ;
 ; Total HSSI PMA RX Deserializers ; 0                                           ;
 ; Total HSSI TX PCSs              ; 0                                           ;
@@ -67,7 +67,7 @@ refer to the applicable agreement for further details.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 10/31/2025 21:22:06 ;
+; Start date & time ; 10/31/2025 10:50:06 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; AC501_SoC_GHRD      ;
 +-------------------+---------------------+
@@ -78,7 +78,7 @@ refer to the applicable agreement for further details.
 +---------------------------------------+-----------------------------------------------------------+---------------+-------------+------------+
 ; Assignment Name                       ; Value                                                     ; Default Value ; Entity Name ; Section Id ;
 +---------------------------------------+-----------------------------------------------------------+---------------+-------------+------------+
-; COMPILER_SIGNATURE_ID                 ; 79349050389353.176194212005492                            ; --            ; --          ; --         ;
+; COMPILER_SIGNATURE_ID                 ; 79349050389353.176190420012656                            ; --            ; --          ; --         ;
 ; ECO_REGENERATE_REPORT                 ; On                                                        ; Off           ; --          ; --         ;
 ; ENABLE_SIGNALTAP                      ; Off                                                       ; --            ; --          ; --         ;
 ; IP_SEARCH_PATHS                       ; c:\project\motor_axi_me\ip\master_template                ; --            ; --          ; --         ;
@@ -116,11 +116,11 @@ refer to the applicable agreement for further details.
 +---------------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name               ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +---------------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis      ; 00:09:10     ; 1.1                     ; 5130 MB             ; 00:06:35                           ;
-; Fitter                    ; 00:04:14     ; 1.3                     ; 7318 MB             ; 00:09:27                           ;
-; Assembler                 ; 00:00:15     ; 1.0                     ; 4904 MB             ; 00:00:14                           ;
-; TimeQuest Timing Analyzer ; 00:01:24     ; 1.5                     ; 6200 MB             ; 00:02:05                           ;
-; Total                     ; 00:15:03     ; --                      ; --                  ; 00:18:21                           ;
+; Analysis & Synthesis      ; 00:03:32     ; 1.0                     ; 5106 MB             ; 00:05:57                           ;
+; Fitter                    ; 00:02:16     ; 1.2                     ; 7380 MB             ; 00:04:19                           ;
+; Assembler                 ; 00:00:11     ; 1.0                     ; 4876 MB             ; 00:00:10                           ;
+; TimeQuest Timing Analyzer ; 00:01:14     ; 1.2                     ; 6146 MB             ; 00:01:28                           ;
+; Total                     ; 00:07:13     ; --                      ; --                  ; 00:11:54                           ;
 +---------------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 

@@ -5,7 +5,7 @@
 `timescale 1 ps / 1 ps
 module soc_system (
 		input  wire         clk_clk,                                //                      clk.clk
-		input  wire [447:0] dma_sdram_0_registers_bytes,            //    dma_sdram_0_registers.bytes
+		input  wire [415:0] dma_sdram_0_registers_bytes,            //    dma_sdram_0_registers.bytes
 		input  wire         hps_0_f2h_cold_reset_req_reset_n,       // hps_0_f2h_cold_reset_req.reset_n
 		output wire [66:0]  hps_0_h2f_loan_io_in,                   //        hps_0_h2f_loan_io.in
 		input  wire [66:0]  hps_0_h2f_loan_io_out,                  //                         .out

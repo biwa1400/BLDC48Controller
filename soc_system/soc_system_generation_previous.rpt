@@ -15,7 +15,7 @@ Progress: Parameterizing connections
 Progress: Validating
 Progress: Done reading input file
 Info: soc_system.hps_0: HLGPI is not available for Device 5CSEBA2U19I7 (484 pins)
-Info: soc_system.hps_0: HPS Main PLL counter settings: n = 0  m = 47
+Info: soc_system.hps_0: HPS Main PLL counter settings: n = 0  m = 63
 Info: soc_system.hps_0: HPS peripherial PLL counter settings: n = 0  m = 39
 Info: qsys-generate succeeded.
 Info: Finished: Create block symbol file (.bsf)
@@ -37,7 +37,7 @@ Progress: Parameterizing connections
 Progress: Validating
 Progress: Done reading input file
 Info: soc_system.hps_0: HLGPI is not available for Device 5CSEBA2U19I7 (484 pins)
-Info: soc_system.hps_0: HPS Main PLL counter settings: n = 0  m = 47
+Info: soc_system.hps_0: HPS Main PLL counter settings: n = 0  m = 63
 Info: soc_system.hps_0: HPS peripherial PLL counter settings: n = 0  m = 39
 Info: soc_system: Generating soc_system "soc_system" for QUARTUS_SYNTH
 Info: Interconnect is inserted between master dma_sdram_0.data_port and slave hps_0.f2h_axi_slave because the master is of type avalon and the slave is of type axi.
@@ -48,7 +48,7 @@ Warning: hps_0.f2h_irq1: Cannot connect reset for irq_mapper_001.sender
 Info: dma_sdram_0: "soc_system" instantiated dma_sdram "dma_sdram_0"
 Info: hps_0: "Running  for module: hps_0"
 Info: hps_0: HLGPI is not available for Device 5CSEBA2U19I7 (484 pins)
-Info: hps_0: HPS Main PLL counter settings: n = 0  m = 47
+Info: hps_0: HPS Main PLL counter settings: n = 0  m = 63
 Info: hps_0: HPS peripherial PLL counter settings: n = 0  m = 39
 Info: hps_0: "soc_system" instantiated altera_hps "hps_0"
 Info: register_file: "soc_system" instantiated new_component "register_file"
@@ -95,7 +95,7 @@ Info: rsp_mux: "mm_interconnect_1" instantiated altera_merlin_multiplexer "rsp_m
 Info: Reusing file C:/project/motor_main/soc_system/synthesis/submodules/altera_merlin_arbitrator.sv
 Info: avalon_st_adapter: "mm_interconnect_1" instantiated altera_avalon_st_adapter "avalon_st_adapter"
 Info: border: "hps_io" instantiated altera_interface_generator "border"
-Error: Generation stopped, 1 or more modules remaining
-Info: soc_system: Done "soc_system" with 35 modules, 95 files
-Error: qsys-generate failed with exit code 1: 1 Error, 4 Warnings
-Info: Stopping: Create HDL design files for synthesis
+Info: error_adapter_0: "avalon_st_adapter" instantiated error_adapter "error_adapter_0"
+Info: soc_system: Done "soc_system" with 35 modules, 96 files
+Info: qsys-generate succeeded.
+Info: Finished: Create HDL design files for synthesis

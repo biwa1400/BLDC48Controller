@@ -33,8 +33,8 @@ refer to the applicable agreement for further details.
 	(port
 		(pt 0 112)
 		(input)
-		(text "dma_sdram_0_registers_bytes[447..0]" (rect 0 0 160 12)(font "Arial" (font_size 8)))
-		(text "dma_sdram_0_registers_bytes[447..0]" (rect 4 101 214 112)(font "Arial" (font_size 8)))
+		(text "dma_sdram_0_registers_bytes[415..0]" (rect 0 0 158 12)(font "Arial" (font_size 8)))
+		(text "dma_sdram_0_registers_bytes[415..0]" (rect 4 101 214 112)(font "Arial" (font_size 8)))
 		(line (pt 0 112)(pt 240 112)(line_width 3))
 	)
 	(port

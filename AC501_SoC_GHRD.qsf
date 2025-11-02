@@ -424,7 +424,7 @@ set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to lvds_clk_out[5]
 
 
 set_location_assignment PIN_W21 -to adc_cnv_out
-set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to adc_cnv_out
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to cnv
 set_instance_assignment -name IO_STANDARD "2.5 V" -to adc_cnv_out
 set_instance_assignment -name FAST_OUTPUT_ENABLE_REGISTER ON -to adc_cnv_out
 set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to adc_cnv_out
@@ -437,35 +437,30 @@ set_instance_assignment -name D1_DELAY 0 -to lvds_data_in[0]
 set_instance_assignment -name D3_DELAY 0 -to lvds_data_in[0]
 set_instance_assignment -name FAST_INPUT_REGISTER ON -to lvds_data_in[0]
 set_instance_assignment -name INPUT_TERMINATION DIFFERENTIAL -to lvds_data_in[0]
-
 set_location_assignment PIN_W12 -to lvds_data_in[1]
 set_instance_assignment -name IO_STANDARD LVDS -to lvds_data_in[1]
 set_instance_assignment -name D1_DELAY 0 -to lvds_data_in[1]
 set_instance_assignment -name D3_DELAY 0 -to lvds_data_in[1]
 set_instance_assignment -name FAST_INPUT_REGISTER ON -to lvds_data_in[1]
 set_instance_assignment -name INPUT_TERMINATION DIFFERENTIAL -to lvds_data_in[1]
-
 set_location_assignment PIN_V15 -to lvds_data_in[2]
 set_instance_assignment -name IO_STANDARD LVDS -to lvds_data_in[2]
 set_instance_assignment -name D1_DELAY 0 -to lvds_data_in[2]
 set_instance_assignment -name D3_DELAY 0 -to lvds_data_in[2]
 set_instance_assignment -name FAST_INPUT_REGISTER ON -to lvds_data_in[2]
 set_instance_assignment -name INPUT_TERMINATION DIFFERENTIAL -to lvds_data_in[2]
-
 set_location_assignment PIN_V17 -to lvds_data_in[3]
 set_instance_assignment -name IO_STANDARD LVDS -to lvds_data_in[3]
 set_instance_assignment -name D1_DELAY 0 -to lvds_data_in[3]
 set_instance_assignment -name D3_DELAY 0 -to lvds_data_in[3]
 set_instance_assignment -name FAST_INPUT_REGISTER ON -to lvds_data_in[3]
 set_instance_assignment -name INPUT_TERMINATION DIFFERENTIAL -to lvds_data_in[3]
-
 set_location_assignment PIN_AB12 -to lvds_data_in[4]
 set_instance_assignment -name IO_STANDARD LVDS -to lvds_data_in[4]
 set_instance_assignment -name D1_DELAY 0 -to lvds_data_in[4]
 set_instance_assignment -name D3_DELAY 0 -to lvds_data_in[4]
 set_instance_assignment -name FAST_INPUT_REGISTER ON -to lvds_data_in[4]
 set_instance_assignment -name INPUT_TERMINATION DIFFERENTIAL -to lvds_data_in[4]
-
 set_location_assignment PIN_AA15 -to lvds_data_in[5]
 set_instance_assignment -name IO_STANDARD LVDS -to lvds_data_in[5]
 set_instance_assignment -name D1_DELAY 0 -to lvds_data_in[5]

@@ -1,17 +1,17 @@
-Fitter Status : Successful - Fri Oct 31 21:35:29 2025
+Fitter Status : Successful - Fri Oct 31 10:55:53 2025
 Quartus Prime Version : 17.1.0 Build 590 10/25/2017 SJ Lite Edition
 Revision Name : AC501_SoC_GHRD
 Top-level Entity Name : AC501_SoC_GHRD
 Family : Cyclone V
 Device : 5CSEBA2U19I7
 Timing Models : Final
-Logic utilization (in ALMs) : 3,427 / 9,430 ( 36 % )
-Total registers : 3958
+Logic utilization (in ALMs) : 1,228 / 9,430 ( 13 % )
+Total registers : 2619
 Total pins : 179 / 205 ( 87 % )
 Total virtual pins : 0
-Total block memory bits : 57,344 / 1,433,600 ( 4 % )
-Total RAM Blocks : 6 / 140 ( 4 % )
-Total DSP Blocks : 1 / 36 ( 3 % )
+Total block memory bits : 8,192 / 1,433,600 ( < 1 % )
+Total RAM Blocks : 1 / 140 ( < 1 % )
+Total DSP Blocks : 2 / 36 ( 6 % )
 Total HSSI RX PCSs : 0
 Total HSSI PMA RX Deserializers : 0
 Total HSSI TX PCSs : 0

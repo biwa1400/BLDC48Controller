@@ -112,7 +112,7 @@ module AC501_SoC_GHRD (
     logic clk_24M, clk_50M, clk_100M, clk_200M;
 
     // DMA payload buffer (52 bytes total)
-    logic [8*56-1:0] dma_sdram_0_registers_bytes;
+    logic [8*52-1:0] dma_sdram_0_registers_bytes;
 
     // ADC
     logic signed [ADC_BITS:0] adc_value [0:21]; // raw-bit signed ADC
@@ -365,12 +365,17 @@ module AC501_SoC_GHRD (
         .clk_200MHz   (clk_200M),
         .dtc          (DTC_value),
         .pwm_duty     (drive_pwm_duty),
-        .o_pwm_lo     (pwm_lo_internal),
-        .o_pwm_hi     (pwm_hi_internal),
+        //.o_pwm_lo     (pwm_lo_internal),
+        //.o_pwm_hi     (pwm_hi_internal),
         .mos_power_en (mos_power_en_internal)
     );
 	 
-
+	 // test for drive
+	 
+	 assign pwm_lo_internal[0] = 1'b0;
+	 assign pwm_lo_internal[1] = 1'b1;
+	 assign pwm_lo_internal[3] = 1'b1;
+	 assign pwm_lo_internal[14] = 1'b1;
 
     //----------------------------------------------------------
     // PWM Top-level Mapping to External Ports
@@ -411,11 +416,9 @@ module AC501_SoC_GHRD (
 	 
 
     //----------------------------------------------------------
-    // DMA Data Packing (52+4 bytes)
+    // DMA Data Packing (52 bytes)
     //----------------------------------------------------------
     assign dma_sdram_0_registers_bytes = {
-	     {{(32-LM10_WIDTH){1'b0}}, LM10_encoder_regout},
-		  //{{(32-LM10_WIDTH){1'b0}}, 13'd1234},
 		  {9'b000000000, DTC_value},
 		  {3'b000, phase_advance_value},
 		  {4'b0000, vs_rho_value},
